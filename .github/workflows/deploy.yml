@@ -1,0 +1,48 @@
+# push 到 main 時自動測試、build 並部署到 GitHub Pages (gh-pages 分支)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # 也可以在 GitHub 的 Actions 頁面手動執行
+  workflow_dispatch:
+
+permissions:
+  # 需要寫入權限才能推送到 gh-pages 分支
+  contents: write
+
+# 連續 push 時只部署最新的一次
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test
+        run: npm test -- --watchAll=false
+
+      # gh-pages 用 git 設定的名字與信箱提交
+      - name: Set git user
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # predeploy 會先執行 npm run build
+      - name: Build and deploy
+        run: >-
+          npm run deploy --
+          -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          -m "Deploy ${{ github.sha }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
