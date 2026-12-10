@@ -30,7 +30,7 @@ function QuitButton(props) {
 
   return (
     <>
-      <button id="quit-btn" className={`btn btn-outline-danger flex-shrink-0 ${props.hidden ? "d-none" : ""}`} type="button" data-bs-toggle="modal" data-bs-target="#quitConfirmModal">放棄</button>
+      <button id="quit-btn" className={`btn btn-danger flex-shrink-0 ${props.hidden ? "d-none" : ""}`} type="button" data-bs-toggle="modal" data-bs-target="#quitConfirmModal">放棄</button>
 
       {/* 視窗放到 body 底下：手機版 .game-area 是 fixed 且有 z-index，
           視窗若在它裡面會被 body 下的 backdrop 蓋住而無法點擊。
