@@ -14,7 +14,7 @@ function Navbar() {
               <Link to={"/"} className="nav-link active">Home</Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" href="#">Features</Link>
+              <Link to={"/setting"} className="nav-link">設定</Link>
             </li>
           </ul>
         </div>

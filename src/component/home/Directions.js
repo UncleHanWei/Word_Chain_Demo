@@ -9,15 +9,15 @@ function Directions() {
   return (
     <div>
 
-      <button type="button" className="btn btn-primary w-75" data-bs-toggle="modal" data-bs-target="#exampleModal">
+      <button type="button" className="btn btn-primary w-75" data-bs-toggle="modal" data-bs-target="#directionsModal">
         遊戲說明
       </button>
 
-      <div className="modal fade" id="exampleModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div className="modal fade" id="directionsModal" tabIndex="-1" aria-labelledby="directionsModalLabel" aria-hidden="true">
         <div className="modal-dialog">
           <div className="modal-content bg-dark">
             <div className="modal-header">
-              <h1 className="modal-title fs-5" id="exampleModalLabel">遊戲說明</h1>
+              <h1 className="modal-title fs-5" id="directionsModalLabel">遊戲說明</h1>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div className="modal-body text-start">

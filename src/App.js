@@ -1,5 +1,4 @@
 import { HashRouter, Routes, Route } from "react-router-dom";
-import './App.css';
 import Navbar from './component/Navbar';
 import Home from "./pages/Home";
 import Game from "./pages/Game";

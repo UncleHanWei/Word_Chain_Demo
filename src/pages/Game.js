@@ -1,9 +1,9 @@
-import GameAera from "../component/game/GameArea";
+import GameArea from "../component/game/GameArea";
 
 function Game() {
   return (
     <div>
-      <GameAera />
+      <GameArea />
     </div>
   );
 }

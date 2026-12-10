@@ -46,6 +46,8 @@ function InputArea(props) {
         return
       }
     }
+    // 按「確認」鈕後焦點回到輸入框，方便繼續打字
+    inputRef.current.focus();
     if (isCheckingRef.current) {
       return
     }
@@ -82,7 +84,7 @@ function InputArea(props) {
   return (
     <div className="input-group mb-3 w-75">
       <span className="input-group-text" id="inputGroup-sizing-default">{topic}</span>
-      <input ref={inputRef} type="text" className="form-control" onKeyDown={checkInput} onBlur={e => e.target.focus()} />
+      <input ref={inputRef} type="text" className="form-control" onKeyDown={checkInput} autoFocus />
       <button className="btn btn-secondary" type="button" id="button-addon2" onClick={checkInput}>確認</button>
     </div>
   );

@@ -13,7 +13,7 @@ import QuitButton from './QuitButton';
 import GameOver from './GameOver';
 
 
-function GameAera() {
+function GameArea() {
   const [msg, getMsg] = useState("");
   // 開局隨機題目，只在第一次 render 時決定
   const [initialTopic] = useState(
@@ -124,4 +124,4 @@ function GameAera() {
   );
 }
 
-export default GameAera;
+export default GameArea;

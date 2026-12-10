@@ -24,11 +24,11 @@ function QuitButton(props) {
     <>
       <button id="quit-btn" className="btn btn-success w-75" type="button" data-bs-toggle="modal" data-bs-target="#quitConfirmModal">放棄</button>
 
-      <div ref={modalRef} className="modal fade" id="quitConfirmModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div ref={modalRef} className="modal fade" id="quitConfirmModal" tabIndex="-1" aria-labelledby="quitConfirmModalLabel" aria-hidden="true">
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content bg-dark">
             <div className="modal-header">
-              <h1 className="modal-title fs-5" id="exampleModalLabel">Game Over</h1>
+              <h1 className="modal-title fs-5" id="quitConfirmModalLabel">放棄遊戲</h1>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div className="modal-body">

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import formatTime from './formatTime';
 
 function GameOver(props) {
   const timeCtx = props.time;
@@ -15,18 +16,16 @@ function GameOver(props) {
 
   return (
     <div>
-      <div ref={modalRef} className="modal fade" id="gameOverModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div ref={modalRef} className="modal fade" id="gameOverModal" tabIndex="-1" aria-labelledby="gameOverModalLabel" aria-hidden="true">
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content bg-dark">
             <div className="modal-header">
-              <h1 className="modal-title fs-5" id="exampleModalLabel">Game Over</h1>
+              <h1 className="modal-title fs-5" id="gameOverModalLabel">Game Over</h1>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div className="modal-body">
               遊戲結束 <br />
-              花費時間 {Math.floor(timeCtx / 3600)}:
-              {(Math.floor((timeCtx / 60)) % 60).toString().padStart(2, "0")}:
-              {(Math.floor((timeCtx % 60))).toString().padStart(2, "0")}
+              花費時間 {formatTime(timeCtx)}
               <br />
               完成字數 {props.userAnsCount}
             </div>
