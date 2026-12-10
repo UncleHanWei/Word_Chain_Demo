@@ -82,11 +82,13 @@ function InputArea(props) {
   }
 
   return (
-    <div className="input-group mb-3 w-75">
-      <span className="input-group-text" id="inputGroup-sizing-default">{topic}</span>
-      <input ref={inputRef} type="text" className="form-control" onKeyDown={checkInput} autoFocus />
-      <button className="btn btn-secondary" type="button" id="button-addon2" onClick={checkInput}>確認</button>
-    </div>
+    <>
+      <div className="input-group flex-grow-1">
+        <span className="input-group-text" id="inputGroup-sizing-default">{topic}</span>
+        <input ref={inputRef} type="text" className="form-control" onKeyDown={checkInput} autoFocus />
+      </div>
+      <button className="btn btn-secondary flex-shrink-0" type="button" id="button-addon2" onClick={checkInput}>確認</button>
+    </>
   );
 }
 

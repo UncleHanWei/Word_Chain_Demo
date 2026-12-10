@@ -102,8 +102,11 @@ function GameArea() {
             <GameBoard answers={answers} boardSize={boardSize} gameTarget={gameTarget} />
           </div>
         </div>
-        <div className="row mt-4">
-          <div className="col-12 d-flex justify-content-center">
+        {/* 放棄 | 輸入框 | 確認，三者之間留間距避免誤按 */}
+        <div className="row mt-4 mb-5">
+          <div className="col-12 d-flex justify-content-center gap-3 px-4">
+            {/* 遊戲結束時只隱藏按鈕，保留確認視窗，避免視窗開著時被卸載 */}
+            <QuitButton updateGameState={updateGameState} hidden={isGameOver} />
             {/* 遊戲進行中才顯示輸入框 */}
             {!isGameOver && (
               <InputArea
@@ -112,11 +115,6 @@ function GameArea() {
                 updateMsg={getMsg}
               />
             )}
-          </div>
-        </div>
-        <div className="row mt-1 mb-5">
-          <div className="col-12 d-flex justify-content-center">
-            <QuitButton updateGameState={updateGameState} />
           </div>
         </div>
       </div>
