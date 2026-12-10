@@ -9,6 +9,8 @@ import BoardGrid from './BoardGrid';
 
 function InputArea(props) {
   const inputRef = useRef(null);
+  // 查詢萌典期間鎖住，避免連按造成重複送出
+  const isCheckingRef = useRef(false);
   const topic = useContext(TopicContex)
   const gameTarget = useContext(GameTargetContex)
   const gameState = useContext(GameStateContex);
@@ -39,8 +41,8 @@ function InputArea(props) {
         redirect: 'follow',
       };
       fetch(`https://www.moedict.tw/raw/${word}`, requestOptions)
-        .then(response => response.text())
-        .then(result => rs(true))
+        // fetch 遇到 404 不會 reject，查無此詞時要看 response.ok
+        .then(response => rs(response.ok))
         .catch(error => rs(false));
 
     })
@@ -58,11 +60,16 @@ function InputArea(props) {
   }
 
   const checkInput = async (event) => {
-    if (event.type === "keydown" && event.keyCode !== 13) {
+    if (event.type === "keydown") {
+      // 輸入法選字時按 Enter 不算送出 (Safari 選字時 isComposing 為 false，需另判斷 keyCode 229)
+      if (event.key !== "Enter" || event.nativeEvent.isComposing || event.keyCode === 229) {
+        return
+      }
+    }
+    if (isCheckingRef.current) {
       return
     }
     let userAns = inputRef.current.value;
-    let checkRes = await checkHasWord(`${topic+userAns}`)
     if (userAns.length !== 1) {
       updateMsg('只能輸入一個字')
       return
@@ -70,6 +77,13 @@ function InputArea(props) {
     if (allUserAns.includes(userAns)) {
       updateMsg('不能使用重複的字')
       return
+    }
+    let checkRes;
+    isCheckingRef.current = true;
+    try {
+      checkRes = await checkHasWord(`${topic+userAns}`)
+    } finally {
+      isCheckingRef.current = false;
     }
     if (!checkRes) {
       updateMsg('不在字詞列表中')
