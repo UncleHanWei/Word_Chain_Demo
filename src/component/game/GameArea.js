@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import GameConfig from '../../GameConfig';
 import WordSource from "../../WordSource.json"
 
@@ -14,6 +15,7 @@ import GameOver from './GameOver';
 
 
 function GameArea() {
+  const navigate = useNavigate();
   const [msg, getMsg] = useState("");
   // 開局隨機題目，只在第一次 render 時決定
   const [initialTopic] = useState(
@@ -137,6 +139,13 @@ function GameArea() {
                 usedWords={usedWords} addFail={addFail}
                 updateMsg={getMsg}
               />
+            )}
+            {/* 遊戲結束後 (關掉結束視窗也看得到) 改顯示離開的按鈕 */}
+            {isGameOver && (
+              <>
+                <button type="button" className="btn btn-lg btn-secondary w-50" onClick={() => navigate("/")}>回首頁</button>
+                <button type="button" className="btn btn-lg btn-primary w-50" onClick={() => navigate("/setting")}>再玩一次</button>
+              </>
             )}
           </div>
         </div>
