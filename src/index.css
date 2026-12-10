@@ -128,6 +128,8 @@ body {
     border: none;
     background-color: #212529;
     font-size: 1rem;
+    /* 不讓滑動帶動後面的頁面 (iOS 鍵盤開啟時畫面會跟著被拖動) */
+    touch-action: none;
   }
 
   /* 縮小各區塊間距 */
@@ -148,9 +150,9 @@ body {
     font-size: 34px;
   }
 
-  /* 棋盤佔滿剩下的空間並自己捲動 */
+  /* 棋盤高度依內容，空間不夠時 (鍵盤開啟) 才縮小並自己捲動 */
   .board-row {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-height: 0;
   }
 
@@ -162,6 +164,9 @@ body {
   /* 棋盤靠上，緊接在題目下方 (原本 m-auto 會垂直置中) */
   .board-area {
     max-height: 100%;
+    /* 只有棋盤可以上下滑，滑到底也不帶動後面的頁面 */
+    touch-action: pan-y;
+    overscroll-behavior: contain;
     margin-top: 0 !important;
     margin-bottom: auto !important;
   }
