@@ -16,7 +16,9 @@ import GameOver from './GameOver';
 
 function GameArea() {
   const navigate = useNavigate();
-  const [msg, getMsg] = useState("");
+  // 提示訊息；id 每次遞增，同樣的訊息再出現也會重新跳出通知
+  const [msg, updateMsgState] = useState({ text: "", id: 0 });
+  const getMsg = useCallback(text => updateMsgState(m => ({ text, id: m.id + 1 })), []);
   // 開局隨機題目，只在第一次 render 時決定
   const [initialTopic] = useState(
     () => WordSource.topic[Math.floor(Math.random() * WordSource.topic.length)]
@@ -68,7 +70,7 @@ function GameArea() {
       updateStepElapsed(0);
       getMsg('時間到');
     }
-  }, [isInfinity, isGameOver, stepElapsed, timeLimit]);
+  }, [isInfinity, isGameOver, stepElapsed, timeLimit, getMsg]);
 
   // 手機鍵盤打開時可見區域 (visual viewport) 會變小或位移，
   // 同步成 CSS 變數，讓手機版的遊戲畫面貼齊鍵盤上方的可見區域 (見 index.css)
@@ -97,6 +99,8 @@ function GameArea() {
     <>
       <GameOver show={isGameOver} time={timeCount} userAnsCount={answers.length} />
       <div className="game-area">
+        {/* 錯誤訊息浮在遊戲畫面中央 */}
+        <RemindingArea msg={msg} />
         <div className="row mt-4">
           <div className="col-6">
             <Timer time={timeCount} running={!isGameOver} onTick={tick} />
@@ -115,11 +119,6 @@ function GameArea() {
         <div className="row mt-4">
           <div className="col-12 d-flex justify-content-center">
             <GameTopic topic={topic} />
-          </div>
-        </div>
-        <div className="row mt-4">
-          <div className="col-12 d-flex justify-content-center">
-            <RemindingArea msg={msg} />
           </div>
         </div>
         <div className="row mt-4 board-row">
