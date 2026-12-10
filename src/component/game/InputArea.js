@@ -3,6 +3,9 @@ import { useRef } from 'react';
 import WordSource from "../../WordSource.json"
 
 
+// 萌典只收「臺」的寫法 (舞臺、臺灣)，玩家常打的「台」換成「臺」再比對
+const normalizeWord = word => word.replace(/台/g, '臺');
+
 function InputArea(props) {
   const inputRef = useRef(null);
   // 查詢萌典期間鎖住，避免連按造成重複送出
@@ -29,14 +32,11 @@ function InputArea(props) {
   }
 
   const checkHasWord = async (word) => {
-    let findWordRes = await findWordInMoedict(word)
-    if (findWordRes) {
+    word = normalizeWord(word);
+    if (WordSource['word-list'].some(w => normalizeWord(w) === word)) {
       return true
     }
-    if (WordSource['word-list'].includes(word)) {
-      return true
-    }
-    return false
+    return await findWordInMoedict(word)
   }
 
   const checkInput = async (event) => {
@@ -57,7 +57,7 @@ function InputArea(props) {
       return
     }
     let word = topic + userAns;
-    if (props.usedWords.includes(word)) {
+    if (props.usedWords.some(w => normalizeWord(w) === normalizeWord(word))) {
       updateMsg('不能造重複的詞')
       props.addFail();
       return
