@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 
 
@@ -31,9 +32,13 @@ function QuitButton(props) {
     <>
       <button id="quit-btn" className={`btn btn-outline-danger flex-shrink-0 ${props.hidden ? "d-none" : ""}`} type="button" data-bs-toggle="modal" data-bs-target="#quitConfirmModal">放棄</button>
 
-      <div ref={modalRef} className="modal fade" id="quitConfirmModal" tabIndex="-1" aria-labelledby="quitConfirmModalLabel" aria-hidden="true">
+      {/* 視窗放到 body 底下：手機版 .game-area 是 fixed 且有 z-index，
+          視窗若在它裡面會被 body 下的 backdrop 蓋住而無法點擊。
+          放到 body 下就繼承不到 App 的 text-light：文字用 text-light、關閉鈕用深色主題變白 */}
+      {createPortal(
+      <div ref={modalRef} data-bs-theme="dark" className="modal fade" id="quitConfirmModal" tabIndex="-1" aria-labelledby="quitConfirmModalLabel" aria-hidden="true">
         <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content bg-dark">
+          <div className="modal-content bg-dark text-light">
             <div className="modal-header">
               <h1 className="modal-title fs-5" id="quitConfirmModalLabel">放棄遊戲</h1>
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -48,7 +53,9 @@ function QuitButton(props) {
             </div>
           </div>
         </div>
-      </div>
+      </div>,
+      document.body
+      )}
     </>
   );
 }

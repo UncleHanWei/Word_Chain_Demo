@@ -12,11 +12,19 @@ function GameBoard(props) {
     document.documentElement.style.setProperty("--board-size", boardSize);
   }, [boardSize])
 
-  // 自動捲動到目前要填的格子
+  // 自動捲動到目前要填的格子；手機鍵盤開關使棋盤區域變大小時也重新捲動
   useEffect(() => {
-    const current = areaRef.current.querySelector(".border-5");
-    if (current) {
-      current.scrollIntoView({ block: "nearest" });
+    const scrollToCurrent = () => {
+      const current = areaRef.current.querySelector(".border-5");
+      if (current) {
+        current.scrollIntoView({ block: "nearest" });
+      }
+    };
+    scrollToCurrent();
+    const vv = window.visualViewport;
+    if (vv) {
+      vv.addEventListener("resize", scrollToCurrent);
+      return () => vv.removeEventListener("resize", scrollToCurrent);
     }
   }, [answers.length])
 

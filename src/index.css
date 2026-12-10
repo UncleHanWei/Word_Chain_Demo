@@ -75,3 +75,67 @@ body {
   font-size: clamp(0.8em, 5vw, 1.8em);
   overflow: hidden;
 }
+
+/* 手機版遊戲畫面：固定貼齊可見區域 (鍵盤上方)，只有棋盤捲動 */
+@media (max-width: 575.98px) {
+  .game-area {
+    position: fixed;
+    left: 0;
+    right: 0;
+    /* --vv-top / --vv-height 由 GameArea 依 visualViewport 設定 */
+    top: var(--vv-top, 0px);
+    height: var(--vv-height, 100dvh);
+    z-index: 1030;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    background-color: #212529;
+    font-size: 1rem;
+  }
+
+  /* 縮小各區塊間距 */
+  .game-area > .row {
+    margin-top: 0.4rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .game-area .timer,
+  .game-area .fail-chance {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .game-topic {
+    width: 56px;
+    height: 56px;
+    font-size: 34px;
+  }
+
+  /* 棋盤佔滿剩下的空間並自己捲動 */
+  .board-row {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .board-row > div,
+  .board-row .row {
+    height: 100%;
+  }
+
+  /* 棋盤靠上，緊接在題目下方 (原本 m-auto 會垂直置中) */
+  .board-area {
+    max-height: 100%;
+    margin-top: 0 !important;
+    margin-bottom: auto !important;
+  }
+
+  .input-row {
+    padding-bottom: 0.25rem;
+  }
+
+  /* 欄位保留一般間距，抵銷 row 的負邊距，避免按鈕貼到螢幕邊緣 */
+  .input-row > div {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+}

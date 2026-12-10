@@ -68,6 +68,29 @@ function GameArea() {
     }
   }, [isInfinity, isGameOver, stepElapsed, timeLimit]);
 
+  // 手機鍵盤打開時可見區域 (visual viewport) 會變小或位移，
+  // 同步成 CSS 變數，讓手機版的遊戲畫面貼齊鍵盤上方的可見區域 (見 index.css)
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) {
+      return;
+    }
+    const root = document.documentElement.style;
+    const update = () => {
+      root.setProperty("--vv-height", `${vv.height}px`);
+      root.setProperty("--vv-top", `${vv.offsetTop}px`);
+    };
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      root.removeProperty("--vv-height");
+      root.removeProperty("--vv-top");
+    };
+  }, []);
+
   return (
     <>
       <GameOver show={isGameOver} time={timeCount} userAnsCount={answers.length} />
@@ -97,13 +120,13 @@ function GameArea() {
             <RemindingArea msg={msg} />
           </div>
         </div>
-        <div className="row mt-4">
+        <div className="row mt-4 board-row">
           <div className="col-12">
             <GameBoard answers={answers} boardSize={boardSize} gameTarget={gameTarget} />
           </div>
         </div>
         {/* 放棄 | 輸入框 | 確認，三者之間留間距避免誤按 */}
-        <div className="row mt-4 mb-5">
+        <div className="row mt-4 mb-5 input-row">
           <div className="col-12 d-flex justify-content-center gap-3 px-4">
             {/* 遊戲結束時只隱藏按鈕，保留確認視窗，避免視窗開著時被卸載 */}
             <QuitButton updateGameState={updateGameState} hidden={isGameOver} />
