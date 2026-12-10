@@ -1,11 +1,7 @@
-import { useContext } from 'react';
-import { MSGContext } from './GameArea'
-
-function RemindingArea() {
-  const msg = useContext(MSGContext)
+function RemindingArea(props) {
   return (
     <div className="">
-      <span className="">{msg}</span>
+      <span className="">{props.msg}</span>
     </div>
   );
 }

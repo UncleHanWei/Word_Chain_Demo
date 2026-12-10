@@ -1,21 +1,21 @@
-import { useContext } from 'react';
-import { TimerContex } from './GameArea'
-
-const toSettingPage = () => {
-  window.location.href = "#/setting"
-}
+import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function GameOver(props) {
-  const timeCtx = useContext(TimerContex);
+  const timeCtx = props.time;
+  const modalRef = useRef(null);
+  const navigate = useNavigate();
 
+  // 遊戲結束時用 Bootstrap (CDN 載入的全域 window.bootstrap) 開啟視窗
+  useEffect(() => {
+    if (props.show) {
+      window.bootstrap.Modal.getOrCreateInstance(modalRef.current).show();
+    }
+  }, [props.show]);
 
   return (
     <div>
-      <button id="gameover-btn" type="button" className="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#gameOverModal">
-        Launch demo modal
-      </button>
-
-      <div className="modal fade" id="gameOverModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div ref={modalRef} className="modal fade" id="gameOverModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content bg-dark">
             <div className="modal-header">
@@ -32,7 +32,7 @@ function GameOver(props) {
             </div>
             <div className="modal-footer">
               <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-              <button type="button" className="btn btn-primary" data-bs-dismiss="modal" onClick={toSettingPage}>再玩一次</button>
+              <button type="button" className="btn btn-primary" data-bs-dismiss="modal" onClick={() => navigate("/setting")}>再玩一次</button>
             </div>
           </div>
         </div>

@@ -1,19 +1,20 @@
-import { useContext, useEffect } from 'react';
-import { TimerContex, GameStateContex } from './GameArea'
+import { useEffect } from 'react';
 
 
 function Timer(props) {
-  const timeCtx = useContext(TimerContex);
-  const gameState = useContext(GameStateContex);
+  const timeCtx = props.time;
+  const gameState = props.running;
+  const onTick = props.onTick;
+  // onTick 用函式更新時間，interval 不必每秒重建
   useEffect(() => {
     if(gameState) {
       const interval = setInterval(
         () => {
-          props.updateTime(timeCtx + 1)
+          onTick()
         }, 1000);
       return () => clearInterval(interval);
     }
-  }, [props, timeCtx, gameState]);
+  }, [onTick, gameState]);
 
 
   return (

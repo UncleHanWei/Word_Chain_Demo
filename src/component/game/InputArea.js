@@ -1,36 +1,16 @@
-import { useRef, useContext, useEffect } from 'react';
-import { TopicContex, GameTargetContex, GameStateContex } from './GameArea'
+import { useRef } from 'react';
 
-import GameConfig from '../../GameConfig';
 import WordSource from "../../WordSource.json"
-
-import BoardGrid from './BoardGrid';
 
 
 function InputArea(props) {
   const inputRef = useRef(null);
   // 查詢萌典期間鎖住，避免連按造成重複送出
   const isCheckingRef = useRef(false);
-  const topic = useContext(TopicContex)
-  const gameTarget = useContext(GameTargetContex)
-  const gameState = useContext(GameStateContex);
-  let boardIndex = props.boardIndex;
-  let allUserAns = props.allUserAns;
-
-  useEffect(() => {
-    if (boardIndex === gameTarget || !gameState) {
-      props.updateGameState(false);
-      document.getElementById("gameover-btn").click();
-    }
-  }, [gameTarget, props, gameState, boardIndex])
-
-  if (boardIndex === gameTarget || !gameState) {
-    return
-  }
+  const topic = props.topic;
 
   const updateMsg = (msg) => {
-    GameConfig.remindingMSG = msg
-    props.updateMsg(GameConfig.remindingMSG)
+    props.updateMsg(msg)
   }
 
   // 戳唐鳳寫的萌典 API 看有沒有這個詞
@@ -74,36 +54,29 @@ function InputArea(props) {
       updateMsg('只能輸入一個字')
       return
     }
-    if (allUserAns.includes(userAns)) {
-      updateMsg('不能使用重複的字')
+    let word = topic + userAns;
+    if (props.usedWords.includes(word)) {
+      updateMsg('不能造重複的詞')
+      props.addFail();
       return
     }
     let checkRes;
     isCheckingRef.current = true;
     try {
-      checkRes = await checkHasWord(`${topic+userAns}`)
+      checkRes = await checkHasWord(word)
     } finally {
       isCheckingRef.current = false;
     }
     if (!checkRes) {
       updateMsg('不在字詞列表中')
+      props.addFail();
       return
     }
 
     updateMsg('')
-    props.updateTopic(userAns);
-    props.board[boardIndex] = <BoardGrid class={""} key={boardIndex} value={userAns} />
-    props.updateBoard(props.board)
-    boardIndex++;
-    if(!(boardIndex === gameTarget)) {
-      props.board[boardIndex] = <BoardGrid class={"border-5 border-secondary-subtle"} key={boardIndex} />
-    }
     inputRef.current.value = '';
-    allUserAns.push(userAns)
- 
-    // 更新使用者的輸入的狀態
-    props.updateBoardIndex(boardIndex);
-    props.updateAllUserAns(allUserAns);
+    // 題目、棋盤與造過的詞都會由 answers 自動更新
+    props.addAnswer(userAns);
   }
 
   return (

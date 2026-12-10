@@ -1,14 +1,27 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import GameConfig from "../GameConfig";
 
 const handleChange = event => {
-  GameConfig.userDifficulty = event.target.value
   window.localStorage.setItem("difficulty", event.target.value);
+};
+
+// 無限模式的難度分開存，避免切回棋盤模式時讀到棋盤模式沒有的難度
+const changeInfinityDifficulty = event => {
+  window.localStorage.setItem("infinityDifficulty", event.target.value);
 };
 
 
 function Setting() {
+  const [gameMode, setGameMode] = useState(() => window.localStorage.getItem("gameMode") || "board");
   const difficulty = window.localStorage.getItem("difficulty") || "Easy";
+  const infinityDifficulty = window.localStorage.getItem("infinityDifficulty") || "Easy";
+
+  const changeGameMode = event => {
+    window.localStorage.setItem("gameMode", event.target.value);
+    setGameMode(event.target.value);
+  };
+
   return (
     <div>
       <div className="row">
@@ -35,8 +48,9 @@ function Setting() {
 
               <div className="input-group mb-3">
                 <label className="input-group-text" htmlFor="game-mode">遊戲模式</label>
-                <select className="form-select" id="game-mode">
-                  <option value={"board"} >棋盤模式</option>
+                <select className="form-select" id="game-mode" onChange={changeGameMode} value={gameMode}>
+                  <option value={"board"}>棋盤模式</option>
+                  <option value={"infinity"}>無限模式</option>
                 </select>
               </div>
             </div>
@@ -47,11 +61,19 @@ function Setting() {
 
               <div className="input-group mb-3">
                 <label className="input-group-text" htmlFor="difficulty">遊戲難度</label>
-                <select className="form-select" id="difficulty" onChange={handleChange} defaultValue={difficulty}>
-                  <option value={"Easy"} >Easy</option>
-                  <option value={"Normal"}>Normal</option>
-                  <option value={"Hard"}>Hard</option>
-                </select>
+                {gameMode === "infinity" ? (
+                  <select key="infinity" className="form-select" id="difficulty" onChange={changeInfinityDifficulty} defaultValue={infinityDifficulty}>
+                    {Object.entries(GameConfig.infinity_difficulty_map).map(([name, { label, timeLimit, failChance }]) => (
+                      <option key={name} value={name}>{label} (每步 {timeLimit} 秒 / 可錯 {failChance} 次)</option>
+                    ))}
+                  </select>
+                ) : (
+                  <select key="board" className="form-select" id="difficulty" onChange={handleChange} defaultValue={difficulty}>
+                    {Object.entries(GameConfig.difficulty_labels).map(([name, label]) => (
+                      <option key={name} value={name}>{label}</option>
+                    ))}
+                  </select>
+                )}
               </div>
             </div>
 

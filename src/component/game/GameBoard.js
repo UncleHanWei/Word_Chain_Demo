@@ -1,27 +1,38 @@
-import { useEffect } from "react";
-import gc from "../../GameConfig";
+import { useEffect, useRef } from "react";
 import BoardGrid from "./BoardGrid";
 
-function GameBoard(props) {
-  let board = props.board;
-  if (board.length === 0) {
-    const difficulty = window.localStorage.getItem("difficulty") || "Easy";
-    let boardSize = gc.difficulty_map[difficulty];
-    document.documentElement.style.setProperty("--board-size", boardSize);
-    board.push(<BoardGrid key={0} value="" class={"border-5 border-secondary-subtle"} />);
-    for (let i = 1; i < boardSize * boardSize; i++) {
-      board.push(<BoardGrid key={i} value="" />);
-    }
-  }
-  useEffect(() => {
-    props.updateBoard(board)
-  }, [props, board])
 
+function GameBoard(props) {
+  const gameTarget = props.gameTarget;
+  const answers = props.answers;
+  const boardSize = props.boardSize;
+  const areaRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--board-size", boardSize);
+  }, [boardSize])
+
+  // 自動捲動到目前要填的格子
+  useEffect(() => {
+    const current = areaRef.current.querySelector(".border-5");
+    if (current) {
+      current.scrollIntoView({ block: "nearest" });
+    }
+  }, [answers.length])
+
+  // 格子數至少填滿棋盤；若目標比棋盤大 (無限模式)，則隨進度多補一格給下一個字
+  const gridCount = Math.max(boardSize * boardSize, Math.min(answers.length + 1, gameTarget));
+  const grids = [];
+  for (let i = 0; i < gridCount; i++) {
+    // 下一個要填的格子加上框線
+    const highlight = i === answers.length ? "border-5 border-secondary-subtle" : "";
+    grids.push(<BoardGrid key={i} value={answers[i] ?? ""} class={highlight} />);
+  }
 
   return (
     <div className="row">
-      <div className="col-11 m-auto board-area">
-        {props.board}
+      <div ref={areaRef} className="col-11 m-auto board-area">
+        {grids}
       </div>
     </div>
   );
