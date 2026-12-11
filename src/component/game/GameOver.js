@@ -25,6 +25,8 @@ function GameOver(props) {
             </div>
             <div className="modal-body">
               遊戲結束 <br />
+              遊戲模式 {props.modeLabel}
+              <br />
               花費時間 {formatTime(timeCtx)}
               <br />
               完成字數 {props.userAnsCount}

@@ -37,6 +37,10 @@ function GameArea() {
   const boardSize = isInfinity ? GameConfig.infinity_board_size : GameConfig.difficulty_map[difficulty];
   // 無限模式沒有目標格數
   const gameTarget = isInfinity ? Infinity : boardSize * boardSize;
+  // 遊戲結束時顯示的模式與難度
+  const modeLabel = isInfinity
+    ? `無限模式（${GameConfig.infinity_difficulty_map[infinityDifficulty].label}）`
+    : `棋盤模式（${GameConfig.difficulty_labels[difficulty]}）`;
   const [timeCount, updateTime] = useState(0);
   const [gameState, updateGameState] = useState(true);
   const [failCount, updateFailCount] = useState(0);
@@ -97,7 +101,7 @@ function GameArea() {
 
   return (
     <>
-      <GameOver show={isGameOver} time={timeCount} userAnsCount={answers.length} />
+      <GameOver show={isGameOver} time={timeCount} userAnsCount={answers.length} modeLabel={modeLabel} />
       <div className="game-area">
         {/* 錯誤訊息浮在遊戲畫面中央 */}
         <RemindingArea msg={msg} />
