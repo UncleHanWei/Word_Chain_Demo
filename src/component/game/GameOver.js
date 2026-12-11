@@ -16,7 +16,7 @@ function GameOver(props) {
 
   return (
     <div>
-      <div ref={modalRef} className="modal fade" id="gameOverModal" tabIndex="-1" aria-labelledby="gameOverModalLabel" aria-hidden="true">
+      <div ref={modalRef} className="modal fade" id="gameOverModal" tabIndex="-1" aria-labelledby="gameOverModalLabel" aria-hidden="true" data-bs-theme="dark">
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content bg-dark">
             <div className="modal-header">
