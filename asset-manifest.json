@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/Word_Chain_Demo/static/css/main.37f92154.css",
-    "main.js": "/Word_Chain_Demo/static/js/main.990b6a2d.js",
+    "main.js": "/Word_Chain_Demo/static/js/main.a30ba21e.js",
     "static/js/787.c18c1f51.chunk.js": "/Word_Chain_Demo/static/js/787.c18c1f51.chunk.js",
     "index.html": "/Word_Chain_Demo/index.html",
     "main.37f92154.css.map": "/Word_Chain_Demo/static/css/main.37f92154.css.map",
-    "main.990b6a2d.js.map": "/Word_Chain_Demo/static/js/main.990b6a2d.js.map",
+    "main.a30ba21e.js.map": "/Word_Chain_Demo/static/js/main.a30ba21e.js.map",
     "787.c18c1f51.chunk.js.map": "/Word_Chain_Demo/static/js/787.c18c1f51.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.37f92154.css",
-    "static/js/main.990b6a2d.js"
+    "static/js/main.a30ba21e.js"
   ]
 }
